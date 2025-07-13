@@ -1,0 +1,1778 @@
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/.pnpm/css-loader@6.11.0_webpack@5.100.1/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@6.2.1_postcss@8.5.6_webpack@5.100.1/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/.pnpm/sass-loader@12.6.0_sass@1.89.2_webpack@5.100.1/node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/components/OptInModal/style.scss ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.OptInBtn[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.fs-tooltip-trigger {
+  position: relative;
+}
+
+.fs-tooltip-trigger:not(a) {
+  cursor: help;
+}
+
+.fs-tooltip-trigger .dashicons {
+  float: none !important;
+}
+
+.fs-tooltip-trigger .fs-tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out;
+  position: absolute;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff !important;
+  font-family: "arial", serif;
+  font-size: 12px;
+  padding: 10px;
+  z-index: 999999;
+  bottom: 100%;
+  margin-bottom: 5px;
+  right: -17px;
+  left: 0;
+  border-radius: 5px;
+  box-shadow: -1px 1px 1px rgba(0, 0, 0, 0.2);
+  line-height: 1.3em;
+  font-weight: bold;
+  text-align: right;
+  text-transform: none !important;
+}
+
+.rtl .fs-tooltip-trigger .fs-tooltip {
+  text-align: left;
+  right: auto;
+  left: -17px;
+}
+
+.fs-tooltip-trigger .fs-tooltip::after {
+  content: " ";
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 5px 0 5px;
+  border-color: rgba(0, 0, 0, 0.8) transparent transparent transparent;
+  position: absolute;
+  top: 100%;
+  right: 21px;
+}
+
+.rtl .fs-tooltip-trigger .fs-tooltip::after {
+  left: 21px;
+  right: auto;
+}
+
+.fs-tooltip-trigger:hover .fs-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.fs-permissions .fs-permission.fs-disabled {
+  color: #aaa;
+}
+
+.fs-permissions .fs-permission.fs-disabled .fs-permission-description span {
+  color: #aaa;
+}
+
+.fs-permissions .fs-permission .fs-switch-feedback {
+  position: absolute;
+  left: 15px;
+  top: 52px;
+}
+
+.fs-permissions ul {
+  height: 0;
+  overflow: hidden;
+  margin: 0;
+}
+
+.fs-permissions ul li {
+  padding: 17px 15px;
+  margin: 0;
+  position: relative;
+}
+
+.fs-permissions ul li > i.dashicons {
+  float: right;
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+}
+
+.fs-permissions ul li .fs-switch {
+  float: left;
+}
+
+.fs-permissions ul li .fs-permission-description {
+  margin-right: 55px;
+}
+
+.fs-permissions ul li .fs-permission-description span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #23282d;
+}
+
+.fs-permissions ul li .fs-permission-description .fs-tooltip {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.fs-permissions ul li .fs-permission-description .fs-tooltip-trigger .dashicons {
+  margin: -1px 2px 0 2px;
+}
+
+.fs-permissions ul li .fs-permission-description p {
+  margin: 2px 0 0 0;
+}
+
+.fs-permissions.fs-open {
+  background: #fff;
+}
+
+.fs-permissions.fs-open ul {
+  overflow: initial;
+  height: auto;
+  margin: 20px 0 10px 0;
+}
+
+.fs-permissions .fs-switch-feedback .fs-ajax-spinner {
+  margin-left: 10px;
+}
+
+.fs-permissions .fs-switch-feedback.success {
+  color: #71ae00;
+}
+
+.rtl .fs-permissions .fs-switch-feedback {
+  left: auto;
+  right: 15px;
+}
+
+.rtl .fs-permissions .fs-switch-feedback .fs-ajax-spinner {
+  margin-right: 10px;
+  margin-left: 0;
+}
+
+.rtl .fs-permissions ul li .fs-permission-description {
+  margin-left: 55px;
+  margin-right: 0;
+}
+
+.rtl .fs-permissions ul li .fs-switch {
+  float: right;
+}
+
+.rtl .fs-permissions ul li i.dashicons {
+  float: left;
+}
+
+.fs-modal-opt-out .fs-modal-footer .fs-opt-out-button {
+  line-height: 30px;
+  margin-left: 10px;
+}
+
+.fs-modal-opt-out .fs-permissions {
+  margin-top: 0 !important;
+}
+
+.fs-modal-opt-out .fs-permissions .fs-permissions-section--header .fs-group-opt-out-button {
+  float: left;
+  line-height: 1.1em;
+}
+
+.fs-modal-opt-out .fs-permissions .fs-permissions-section--header .fs-switch-feedback {
+  float: left;
+  line-height: 1.1em;
+  margin-left: 10px;
+}
+
+.fs-modal-opt-out .fs-permissions .fs-permissions-section--header .fs-switch-feedback .fs-ajax-spinner {
+  margin: -2px 0 0;
+}
+
+.fs-modal-opt-out .fs-permissions .fs-permissions-section--header-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: block;
+  line-height: 1.1em;
+  margin: 0.5em 0;
+}
+
+.fs-modal-opt-out .fs-permissions .fs-permissions-section--desc {
+  margin-top: 0;
+}
+
+.fs-modal-opt-out .fs-permissions hr {
+  border: 0;
+  border-top: #eee solid 1px;
+  margin: 25px 0 20px 0;
+}
+
+.fs-modal-opt-out .fs-permissions ul {
+  border: 1px solid #c3c4c7;
+  border-radius: 3px;
+  margin: 10px 0 0 0;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.fs-modal-opt-out .fs-permissions ul li {
+  border-bottom: 1px solid #d7dde1;
+  border-right: 4px solid #72aee6;
+}
+
+.rtl .fs-modal-opt-out .fs-permissions ul li {
+  border-right: none;
+  border-left: 4px solid #72aee6;
+}
+
+.fs-modal-opt-out .fs-permissions ul li.fs-disabled {
+  border-right-color: rgba(114, 174, 230, 0);
+}
+
+.fs-modal-opt-out .fs-permissions ul li:last-child {
+  border-bottom: none;
+}
+
+.fs-opt-in-loader {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 15px;
+}
+
+.fs-group-opt-out-button[disabled] {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.fs-switch[disabled] {
+  opacity: 0.4;
+  cursor: pointer;
+}
+
+.fs-modal {
+  position: fixed;
+  overflow: auto;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  z-index: 100000;
+  display: none;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 961px) {
+  .fs-modal {
+    padding-right: 160px;
+  }
+  .rtl .fs-modal {
+    padding-right: 0;
+    padding-left: 160px;
+  }
+}
+.fs-modal .dashicons {
+  vertical-align: middle;
+}
+
+.fs-modal .fs-modal-dialog {
+  background: transparent;
+  position: absolute;
+  right: 50%;
+  margin-right: -298px;
+  padding-bottom: 30px;
+  top: -100%;
+  z-index: 100001;
+  width: 596px;
+}
+
+@media (max-width: 650px) {
+  .fs-modal .fs-modal-dialog {
+    margin-right: -50%;
+    box-sizing: border-box;
+    padding-right: 10px;
+    padding-left: 10px;
+    width: 100%;
+  }
+  .fs-modal .fs-modal-dialog .fs-modal-panel > h3 > strong {
+    font-size: 1.3em;
+  }
+}
+.fs-modal.active {
+  display: block;
+}
+
+.fs-modal.active:before {
+  display: block;
+}
+
+.fs-modal.active .fs-modal-dialog {
+  top: 10%;
+}
+
+.fs-modal.fs-success .fs-modal-header {
+  border-bottom-color: #46b450;
+}
+
+.fs-modal.fs-success .fs-modal-body {
+  background-color: #f7fff7;
+}
+
+.fs-modal.fs-warn .fs-modal-header {
+  border-bottom-color: #ffb900;
+}
+
+.fs-modal.fs-warn .fs-modal-body {
+  background-color: #fff8e5;
+}
+
+.fs-modal.fs-error .fs-modal-header {
+  border-bottom-color: #dc3232;
+}
+
+.fs-modal.fs-error .fs-modal-body {
+  background-color: #ffeaea;
+}
+
+.fs-modal .fs-modal-body, .fs-modal .fs-modal-footer {
+  border: 0;
+  background: #fefefe;
+  padding: 20px;
+}
+
+.fs-modal .fs-modal-header {
+  border-bottom: #eee solid 1px;
+  background: #fbfbfb;
+  padding: 15px 20px;
+  position: relative;
+  margin-bottom: -10px;
+}
+
+.fs-modal .fs-modal-header h4 {
+  margin: 0;
+  padding: 0;
+  text-transform: uppercase;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #cacaca;
+  text-shadow: -1px 1px 1px #fff;
+  letter-spacing: 0.6px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fs-modal .fs-modal-header .fs-close {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  cursor: pointer;
+  color: #bbb;
+  border-radius: 20px;
+  padding: 3px;
+  transition: all 0.2s ease-in-out;
+}
+
+.fs-modal .fs-modal-header .fs-close:hover {
+  color: #fff;
+  background: #aaa;
+}
+
+.fs-modal .fs-modal-header .fs-close .dashicons, .fs-modal .fs-modal-header .fs-close:hover .dashicons {
+  text-decoration: none;
+}
+
+.fs-modal .fs-modal-body {
+  border-bottom: 0;
+}
+
+.fs-modal .fs-modal-body p {
+  font-size: 14px;
+}
+
+.fs-modal .fs-modal-body h2 {
+  font-size: 20px;
+  line-height: 1.5em;
+}
+
+.fs-modal .fs-modal-body > div {
+  margin-top: 10px;
+}
+
+.fs-modal .fs-modal-body > div h2 {
+  font-weight: bold;
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.fs-modal .fs-modal-footer {
+  border-top: #eee solid 1px;
+  text-align: left;
+}
+
+.fs-modal .fs-modal-footer > .button {
+  margin: 0 7px;
+}
+
+.fs-modal .fs-modal-footer > .button:last-of-type {
+  margin: 0;
+}
+
+.fs-modal .fs-modal-panel > .notice.inline {
+  margin: 0;
+  display: none;
+}
+
+.fs-modal .fs-modal-panel:not(.active) {
+  display: none;
+}
+
+.rtl .fs-modal .fs-modal-header .fs-close {
+  left: auto;
+  right: 20px;
+}
+
+.rtl .fs-modal .fs-modal-footer {
+  text-align: right;
+}
+
+body.has-fs-modal {
+  overflow: hidden;
+}
+
+.fs-modal.fs-modal-deactivation-feedback .reason-input, .fs-modal.fs-modal-deactivation-feedback .internal-message {
+  margin: 3px 22px 3px 0;
+}
+
+.fs-modal.fs-modal-deactivation-feedback .reason-input input, .fs-modal.fs-modal-deactivation-feedback .reason-input textarea, .fs-modal.fs-modal-deactivation-feedback .internal-message input, .fs-modal.fs-modal-deactivation-feedback .internal-message textarea {
+  width: 100%;
+}
+
+.fs-modal.fs-modal-deactivation-feedback li.reason.has-internal-message .internal-message {
+  border: 1px solid #ccc;
+  padding: 7px;
+  display: none;
+}
+
+@media (max-width: 650px) {
+  .fs-modal.fs-modal-deactivation-feedback li.reason li.reason {
+    margin-bottom: 10px;
+  }
+  .fs-modal.fs-modal-deactivation-feedback li.reason li.reason .reason-input, .fs-modal.fs-modal-deactivation-feedback li.reason li.reason .internal-message {
+    margin-right: 29px;
+  }
+  .fs-modal.fs-modal-deactivation-feedback li.reason li.reason label {
+    display: table;
+  }
+  .fs-modal.fs-modal-deactivation-feedback li.reason li.reason label > span {
+    display: table-cell;
+    font-size: 1.3em;
+  }
+}
+.fs-modal.fs-modal-deactivation-feedback .anonymous-feedback-label, .fs-modal.fs-modal-deactivation-feedback .feedback-from-snooze-label {
+  float: right;
+  line-height: 30px;
+}
+
+.rtl .fs-modal.fs-modal-deactivation-feedback .anonymous-feedback-label, .rtl .fs-modal.fs-modal-deactivation-feedback .feedback-from-snooze-label {
+  float: left;
+}
+
+.fs-modal.fs-modal-deactivation-feedback .fs-modal-panel {
+  margin-top: 0 !important;
+}
+
+.fs-modal.fs-modal-deactivation-feedback .fs-modal-panel h3 {
+  margin-top: 0;
+  line-height: 1.5em;
+}
+
+#the-list .deactivate > .fs-slug {
+  display: none;
+}
+
+.fs-modal.fs-modal-subscription-cancellation .fs-price-increase-warning {
+  color: red;
+  font-weight: bold;
+  padding: 0 25px;
+  margin-bottom: 0;
+}
+
+.fs-modal.fs-modal-subscription-cancellation ul.subscription-actions label input {
+  float: right;
+  top: 5px;
+  position: relative;
+}
+
+.rtl .fs-modal.fs-modal-subscription-cancellation ul.subscription-actions label input {
+  float: left;
+}
+
+.fs-modal.fs-modal-subscription-cancellation ul.subscription-actions label span {
+  display: block;
+  margin-right: 24px;
+}
+
+.rtl .fs-modal.fs-modal-subscription-cancellation ul.subscription-actions label span {
+  margin-right: 0;
+  margin-left: 24px;
+}
+
+.fs-modal.fs-modal-license-activation .fs-modal-body input.fs-license-key {
+  width: 100%;
+}
+
+.fs-license-options-container table, .fs-license-options-container table select, .fs-license-options-container table .fs-available-license-key {
+  width: 100%;
+}
+
+.fs-license-options-container table td:first-child {
+  width: 1%;
+}
+
+.fs-license-options-container table .fs-other-license-key-container label {
+  position: relative;
+  top: 6px;
+  float: right;
+  margin-left: 5px;
+}
+
+.fs-license-options-container table .fs-other-license-key-container div {
+  overflow: hidden;
+  width: auto;
+  height: 30px;
+  display: block;
+  top: 2px;
+  position: relative;
+}
+
+.fs-license-options-container table .fs-other-license-key-container div input {
+  margin: 0;
+}
+
+.fs-sites-list-container td {
+  cursor: pointer;
+}
+
+.fs-modal.fs-modal-user-change .fs-modal-body input#fs_other_email_address {
+  width: 100%;
+}
+
+.fs-user-change-options-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fs-user-change-options-container table tr {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.fs-user-change-options-container table .fs-email-address-container td {
+  display: inline-block;
+}
+
+.fs-user-change-options-container table .fs-email-address-container input[type=radio] {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.fs-user-change-options-container table .fs-other-email-address-container {
+  width: 100%;
+}
+
+.fs-user-change-options-container table .fs-other-email-address-container > div {
+  display: table;
+  width: 100%;
+}
+
+.fs-user-change-options-container table .fs-other-email-address-container > div label, .fs-user-change-options-container table .fs-other-email-address-container > div > div {
+  display: table-cell;
+}
+
+.fs-user-change-options-container table .fs-other-email-address-container > div label {
+  width: 1%;
+  padding-right: 3px;
+  padding-left: 3px;
+}
+
+.fs-user-change-options-container table .fs-other-email-address-container > div > div {
+  width: auto;
+}
+
+.fs-user-change-options-container table .fs-other-email-address-container > div > div input {
+  width: 100%;
+}
+
+.fs-modal.fs-modal-developer-license-debug-mode .fs-modal-body input.fs-license-or-user-key {
+  width: 100%;
+}
+
+.fs-multisite-options-container {
+  margin-top: 20px;
+  border: 1px solid #ccc;
+  padding: 5px;
+}
+
+.fs-multisite-options-container a {
+  text-decoration: none;
+}
+
+.fs-multisite-options-container a:focus {
+  box-shadow: none;
+}
+
+.fs-multisite-options-container a.selected {
+  font-weight: bold;
+}
+
+.fs-multisite-options-container.fs-apply-on-all-sites {
+  border: 0 none;
+  padding: 0;
+}
+
+.fs-multisite-options-container.fs-apply-on-all-sites .fs-all-sites-options {
+  border-spacing: 0;
+}
+
+.fs-multisite-options-container.fs-apply-on-all-sites .fs-all-sites-options td:not(:first-child) {
+  display: none;
+}
+
+.fs-multisite-options-container .fs-sites-list-container {
+  display: none;
+  overflow: auto;
+}
+
+.fs-multisite-options-container .fs-sites-list-container table td {
+  border-top: 1px solid #ccc;
+  padding: 4px 2px;
+}
+
+.fs-modal.fs-modal-license-key-resend .email-address-container {
+  overflow: hidden;
+  padding-left: 2px;
+}
+
+.fs-modal.fs-modal-license-key-resend.fs-freemium input.email-address {
+  width: 300px;
+}
+
+.fs-modal.fs-modal-license-key-resend.fs-freemium label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.fs-modal.fs-modal-license-key-resend.fs-premium input.email-address {
+  width: 100%;
+}
+
+.fs-modal.fs-modal-license-key-resend.fs-premium .button-container {
+  float: left;
+  margin-right: 7px;
+}
+
+@media (max-width: 650px) {
+  .fs-modal.fs-modal-license-key-resend.fs-premium .button-container {
+    margin-top: 2px;
+  }
+}
+.rtl .fs-modal.fs-modal-license-key-resend .fs-modal-body .input-container > .email-address-container {
+  padding-right: 2px;
+  padding-left: 0;
+}
+
+.rtl .fs-modal.fs-modal-license-key-resend .fs-modal-body .button-container {
+  float: right;
+  margin-left: 7px;
+  margin-right: 0;
+}
+
+a.show-license-resend-modal {
+  margin-top: 4px;
+  display: inline-block;
+}
+
+.fs-modal.fs-modal-email-address-update .fs-modal-body input[type=text] {
+  width: 100%;
+}
+
+.fs-modal.fs-modal-email-address-update p {
+  margin-bottom: 0;
+}
+
+.fs-modal.fs-modal-email-address-update ul {
+  margin: 1em 0.5em;
+}
+
+.fs-modal.fs-modal-email-address-update ul li label span {
+  float: right;
+  margin-top: 0;
+}
+
+.fs-modal.fs-modal-email-address-update ul li label span:last-child {
+  display: block;
+  float: none;
+  margin-right: 20px;
+}
+
+.fs-ajax-loader {
+  position: relative;
+  width: 170px;
+  height: 20px;
+  margin: auto;
+}
+
+.fs-ajax-loader .fs-ajax-loader-bar {
+  position: absolute;
+  top: 0;
+  background-color: #0074a3;
+  width: 20px;
+  height: 20px;
+  animation-name: bounce_ajaxLoader;
+  animation-duration: 1.5s;
+  animation-iteration-count: infinite;
+  -o-animation-iteration-count: infinite;
+  -ms-animation-iteration-count: infinite;
+  -webkit-animation-iteration-count: infinite;
+  -moz-animation-iteration-count: infinite;
+  animation-direction: normal;
+  transform: 0.3;
+}
+
+.fs-ajax-loader .fs-ajax-loader-bar-1 {
+  right: 0px;
+  animation-delay: 0.6s;
+  -o-animation-delay: 0.6s;
+  -ms-animation-delay: 0.6s;
+  -webkit-animation-delay: 0.6s;
+  -moz-animation-delay: 0.6s;
+}
+
+.fs-ajax-loader .fs-ajax-loader-bar-2 {
+  right: 19px;
+  animation-delay: 0.75s;
+  -o-animation-delay: 0.75s;
+  -ms-animation-delay: 0.75s;
+  -webkit-animation-delay: 0.75s;
+  -moz-animation-delay: 0.75s;
+}
+
+.fs-ajax-loader .fs-ajax-loader-bar-3 {
+  right: 38px;
+  animation-delay: 0.9s;
+  -o-animation-delay: 0.9s;
+  -ms-animation-delay: 0.9s;
+  -webkit-animation-delay: 0.9s;
+  -moz-animation-delay: 0.9s;
+}
+
+.fs-ajax-loader .fs-ajax-loader-bar-4 {
+  right: 57px;
+  animation-delay: 1.05s;
+  -o-animation-delay: 1.05s;
+  -ms-animation-delay: 1.05s;
+  -webkit-animation-delay: 1.05s;
+  -moz-animation-delay: 1.05s;
+}
+
+.fs-ajax-loader .fs-ajax-loader-bar-5 {
+  right: 76px;
+  animation-delay: 1.2s;
+  -o-animation-delay: 1.2s;
+  -ms-animation-delay: 1.2s;
+  -webkit-animation-delay: 1.2s;
+  -moz-animation-delay: 1.2s;
+}
+
+.fs-ajax-loader .fs-ajax-loader-bar-6 {
+  right: 95px;
+  animation-delay: 1.35s;
+  -o-animation-delay: 1.35s;
+  -ms-animation-delay: 1.35s;
+  -webkit-animation-delay: 1.35s;
+  -moz-animation-delay: 1.35s;
+}
+
+.fs-ajax-loader .fs-ajax-loader-bar-7 {
+  right: 114px;
+  animation-delay: 1.5s;
+  -o-animation-delay: 1.5s;
+  -ms-animation-delay: 1.5s;
+  -webkit-animation-delay: 1.5s;
+  -moz-animation-delay: 1.5s;
+}
+
+.fs-ajax-loader .fs-ajax-loader-bar-8 {
+  right: 133px;
+  animation-delay: 1.65s;
+  -o-animation-delay: 1.65s;
+  -ms-animation-delay: 1.65s;
+  -webkit-animation-delay: 1.65s;
+  -moz-animation-delay: 1.65s;
+}
+@keyframes bounce_ajaxLoader {
+  0% {
+    transform: scale(1);
+    background-color: #0074a3;
+  }
+  100% {
+    transform: scale(0.3);
+    background-color: #fff;
+  }
+}
+.fs-modal-auto-install #request-filesystem-credentials-form h2, .fs-modal-auto-install #request-filesystem-credentials-form .request-filesystem-credentials-action-buttons {
+  display: none;
+}
+
+.fs-modal-auto-install #request-filesystem-credentials-form input[type=password], .fs-modal-auto-install #request-filesystem-credentials-form input[type=email], .fs-modal-auto-install #request-filesystem-credentials-form input[type=text] {
+  -webkit-appearance: none;
+  padding: 10px 10px 5px 10px;
+  width: 300px;
+  max-width: 100%;
+}
+
+.fs-modal-auto-install #request-filesystem-credentials-form > div, .fs-modal-auto-install #request-filesystem-credentials-form label, .fs-modal-auto-install #request-filesystem-credentials-form fieldset {
+  width: 300px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+.button-primary.warn {
+  box-shadow: 0 1px 0 #d2593c;
+  text-shadow: 0 -1px 1px #d2593c, -1px 0 1px #d2593c, 0 1px 1px #d2593c, 1px 0 1px #d2593c;
+  background: #f56a48;
+  border-color: #ec6544 #d2593c #d2593c;
+}
+
+.button-primary.warn:hover {
+  background: #fd6d4a;
+  border-color: #d2593c;
+}
+
+.button-primary.warn:focus {
+  box-shadow: 0 1px 0 #dd6041, 0 0 2px 1px #e4a796;
+}
+
+.button-primary.warn:active {
+  background: #dd6041;
+  border-color: #d2593c;
+  box-shadow: inset 0 2px 0 #d2593c;
+}
+
+.button-primary.warn.disabled {
+  color: #f5b3a1 !important;
+  background: #e76444 !important;
+  border-color: #d85e40 !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+}
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/.pnpm/css-loader@6.11.0_webpack@5.100.1/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@6.2.1_postcss@8.5.6_webpack@5.100.1/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/.pnpm/sass-loader@12.6.0_sass@1.89.2_webpack@5.100.1/node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/components/OptInForm/style.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+@charset "UTF-8";
+.bts-opt-in {
+  width: 450px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 5px;
+  margin-top: 30px;
+}
+.bts-opt-in .content p {
+  font-size: 18px;
+}
+.bts-opt-in .actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background-color: #dadada;
+}
+.bts-opt-in .what-is-granted > p {
+  font-size: 16px;
+  margin: 10px 0;
+  cursor: pointer;
+  color: blue;
+  text-align: center;
+}
+.bts-opt-in .permissions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0;
+  margin-bottom: 12px;
+}
+.bts-opt-in .permissions.show {
+  display: flex;
+}
+.bts-opt-in .permissions .permission {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bts-opt-in .permissions .permission i {
+  font-size: 50px;
+  width: 50px;
+  height: 50px;
+}
+.bts-opt-in .permissions .permission h3 {
+  margin: 3px;
+  font-size: 14px;
+}
+.bts-opt-in .permissions .permission p {
+  margin: 3px;
+  font-size: 14px;
+}
+.bts-opt-in .privacy-policy {
+  padding: 10px;
+  background: #dadada;
+  text-align: center;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.bts-opt-in .bp-connect {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 0;
+  align-items: center;
+}
+.bts-opt-in .bp-connect img,
+.bts-opt-in .bp-connect .wp-icon {
+  border: 1px solid #ddd;
+  padding: 1px;
+  background-color: #fff;
+  height: 80px;
+  width: 80px;
+}
+.bts-opt-in .bp-connect > i {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  color: rgba(0, 0, 0, 0.2666666667);
+}
+.bts-opt-in .bp-connect .wp-icon i {
+  font-size: 64px;
+  background: #01749a;
+  color: #fff;
+  width: 64px;
+  height: 64px;
+  padding: 8px;
+}
+
+#opt_in_modal.modal_sdk {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.3333333333);
+  top: 0;
+  right: 0;
+  display: block;
+}
+#opt_in_modal.modal_sdk .opt_in_content {
+  width: 500px;
+  background: #fff;
+  top: 50%;
+  right: 50%;
+  position: absolute;
+  transform: translate(50%, -50%);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#opt_in_modal.modal_sdk .opt_in_content .content {
+  display: flex;
+  gap: 40px;
+}
+#opt_in_modal.modal_sdk .opt_in_content .content h3 {
+  font-size: 25px;
+}
+#opt_in_modal.modal_sdk .opt_in_content .content p {
+  font-size: 18px;
+}
+#opt_in_modal.modal_sdk .opt_in_content .content img {
+  width: 150px;
+}
+#opt_in_modal.modal_sdk .opt_in_content .button {
+  width: 100%;
+}
+#opt_in_modal.modal_sdk .opt_in_content .granted-info {
+  display: block;
+}
+#opt_in_modal.modal_sdk .opt_in_content .granted-info ul {
+  padding-right: 30px;
+  list-style: disc;
+}
+#opt_in_modal.modal_sdk .opt_in_content .learn-skip {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+#opt_in_modal.modal_sdk .opt_in_content .learn-skip a {
+  text-decoration: none;
+}
+#opt_in_modal.modal_sdk .opt_in_content .learn-skip .hide-btn {
+  display: none;
+}
+#opt_in_modal.modal_sdk a {
+  text-decoration: none;
+}
+
+.fs-tooltip-trigger {
+  position: relative;
+}
+
+.fs-tooltip-trigger:not(a) {
+  cursor: help;
+}
+
+.fs-tooltip-trigger .dashicons {
+  float: none !important;
+}
+
+.fs-tooltip-trigger .fs-tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out;
+  position: absolute;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff !important;
+  font-family: "arial", serif;
+  font-size: 12px;
+  padding: 10px;
+  z-index: 999999;
+  bottom: 100%;
+  margin-bottom: 5px;
+  right: -17px;
+  left: 0;
+  border-radius: 5px;
+  box-shadow: -1px 1px 1px rgba(0, 0, 0, 0.2);
+  line-height: 1.3em;
+  font-weight: bold;
+  text-align: right;
+  text-transform: none !important;
+}
+
+.rtl .fs-tooltip-trigger .fs-tooltip {
+  text-align: left;
+  right: auto;
+  left: -17px;
+}
+
+.fs-tooltip-trigger .fs-tooltip::after {
+  content: " ";
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 5px 0 5px;
+  border-color: rgba(0, 0, 0, 0.8) transparent transparent transparent;
+  position: absolute;
+  top: 100%;
+  right: 21px;
+}
+
+.rtl .fs-tooltip-trigger .fs-tooltip::after {
+  left: 21px;
+  right: auto;
+}
+
+.fs-tooltip-trigger:hover .fs-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+#fs_connect {
+  width: 484px;
+  margin: 60px auto 20px auto;
+}
+
+#fs_connect a {
+  color: inherit;
+}
+
+#fs_connect a:not(.button) {
+  text-decoration: underline;
+}
+
+#fs_connect .fs-box-container {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+  overflow: hidden;
+  padding-top: 40px;
+  background: #f0f0f1;
+}
+
+@media screen and (max-width: 483px) {
+  #fs_connect {
+    width: auto;
+    margin: 30px -10px 0 0;
+  }
+  #fs_connect .fs-box-container {
+    box-shadow: none;
+  }
+}
+#fs_connect .fs-content {
+  background: #fff;
+  padding: 30px 20px;
+}
+
+#fs_connect .fs-content .fs-error {
+  background: snow;
+  color: #d3135a;
+  border: 1px solid #d3135a;
+  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.1);
+  text-align: center;
+  padding: 5px;
+  margin-bottom: 10px;
+}
+
+#fs_connect .fs-content h2 {
+  line-height: 1.5em;
+}
+
+#fs_connect .fs-content p {
+  margin: 0;
+  padding: 0;
+  font-size: 1.2em;
+}
+
+#fs_connect .fs-license-key-container {
+  position: relative;
+  width: 280px;
+  margin: 10px auto 0 auto;
+}
+
+#fs_connect .fs-license-key-container input {
+  width: 100%;
+}
+
+#fs_connect .fs-license-key-container .dashicons {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+#fs_connect.require-license-key .fs-content {
+  padding-bottom: 10px;
+}
+
+#fs_connect.require-license-key .fs-actions {
+  border-top: none;
+}
+
+#fs_connect.require-license-key .fs-sites-list-container td {
+  cursor: pointer;
+}
+
+#fs_connect #delegate_to_site_admins {
+  margin-left: 15px;
+  float: left;
+  height: 26px;
+  vertical-align: middle;
+  line-height: 37px;
+  font-weight: bold;
+  border-bottom: 1px dashed;
+  text-decoration: none;
+}
+
+#fs_connect #delegate_to_site_admins.rtl {
+  margin-right: 15px;
+  margin-left: 0;
+}
+
+#fs_connect .fs-actions {
+  padding: 10px 20px;
+  background: #fff;
+  border-width: 1px 0;
+  border-style: solid;
+  border-color: #f1f1f1;
+}
+
+#fs_connect .fs-actions .button {
+  padding: 0 10px 1px;
+  line-height: 35px;
+  height: 37px;
+  font-size: 16px;
+  margin-bottom: 0;
+}
+
+#fs_connect .fs-actions .button .dashicons {
+  font-size: 37px;
+  margin-right: -8px;
+  margin-left: 12px;
+}
+
+#fs_connect .fs-actions .button.button-primary {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+#fs_connect .fs-actions .button.button-primary:after {
+  content: " ➜";
+}
+
+#fs_connect .fs-actions .button.button-primary.fs-loading:after {
+  content: "";
+}
+
+#fs_connect .fs-actions .button.button-secondary {
+  float: left;
+}
+
+#fs_connect.fs-anonymous-disabled .fs-actions .button.button-primary {
+  width: 100%;
+}
+
+#fs_connect .fs-permissions {
+  padding: 10px 20px;
+  background: #fff;
+  transition: background 0.5s ease;
+}
+
+#fs_connect .fs-permissions .fs-license-sync-disclaimer {
+  text-align: center;
+  margin-top: 0;
+}
+
+#fs_connect .fs-permissions > .fs-trigger {
+  font-size: 0.9em;
+  text-decoration: none;
+  text-align: center;
+  display: block;
+}
+
+#fs_connect .fs-permissions > .fs-trigger .fs-arrow::after {
+  content: "→";
+  width: 20px;
+  display: inline-block;
+}
+
+#fs_connect .fs-permissions.fs-open > .fs-trigger .fs-arrow::after {
+  content: "↓" !important;
+}
+
+#fs_connect .fs-permissions ul li {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+@media screen and (max-width: 483px) {
+  #fs_connect .fs-permissions ul {
+    height: auto;
+    margin: 20px;
+  }
+}
+#fs_connect .fs-freemium-licensing {
+  padding: 8px;
+  background: #777;
+  color: #fff;
+}
+
+#fs_connect .fs-freemium-licensing p {
+  text-align: center;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+#fs_connect .fs-freemium-licensing a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+#fs_connect .fs-header {
+  padding: 0;
+  line-height: 0;
+  height: 0;
+  position: relative;
+}
+
+#fs_connect .fs-header .fs-site-icon, #fs_connect .fs-header .fs-connect-logo {
+  position: absolute;
+  top: -8px;
+  border-radius: 50%;
+}
+
+#fs_connect .fs-header .fs-site-icon {
+  right: 152px;
+}
+
+#fs_connect .fs-header .fs-connect-logo {
+  left: 152px;
+}
+
+#fs_connect .fs-header .fs-site-icon, #fs_connect .fs-header img, #fs_connect .fs-header object {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+#fs_connect .fs-header .fs-plugin-icon {
+  position: absolute;
+  overflow: hidden;
+  top: -23px;
+  right: 50%;
+  margin-right: -44px;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+#fs_connect .fs-header .fs-plugin-icon, #fs_connect .fs-header .fs-plugin-icon img {
+  width: 80px;
+  height: 80px;
+}
+
+#fs_connect .fs-header .dashicons-wordpress-alt {
+  font-size: 40px;
+  background: #01749a;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  padding: 5px;
+  border-radius: 50%;
+}
+
+#fs_connect .fs-header .dashicons-plus {
+  position: absolute;
+  top: 50%;
+  font-size: 30px;
+  margin-top: -10px;
+  color: #bbb;
+}
+
+#fs_connect .fs-header .dashicons-plus.fs-first {
+  right: 28%;
+}
+
+#fs_connect .fs-header .dashicons-plus.fs-second {
+  right: 65%;
+}
+
+#fs_connect .fs-header .fs-plugin-icon, #fs_connect .fs-header .fs-connect-logo, #fs_connect .fs-header .fs-site-icon {
+  border: 1px solid #efefef;
+  padding: 3px;
+  background: #fff;
+}
+
+#fs_connect .fs-terms {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 10px 5px;
+}
+
+#fs_connect .fs-terms, #fs_connect .fs-terms a {
+  color: #999;
+}
+
+#fs_connect .fs-terms a {
+  text-decoration: none;
+}
+
+.fs-multisite-options-container {
+  margin-top: 20px;
+  border: 1px solid #ccc;
+  padding: 5px;
+}
+
+.fs-multisite-options-container a {
+  text-decoration: none;
+}
+
+.fs-multisite-options-container a:focus {
+  box-shadow: none;
+}
+
+.fs-multisite-options-container a.selected {
+  font-weight: bold;
+}
+
+.fs-multisite-options-container.fs-apply-on-all-sites {
+  border: 0 none;
+  padding: 0;
+}
+
+.fs-multisite-options-container.fs-apply-on-all-sites .fs-all-sites-options {
+  border-spacing: 0;
+}
+
+.fs-multisite-options-container.fs-apply-on-all-sites .fs-all-sites-options td:not(:first-child) {
+  display: none;
+}
+
+.fs-multisite-options-container .fs-sites-list-container {
+  display: none;
+  overflow: auto;
+}
+
+.fs-multisite-options-container .fs-sites-list-container table td {
+  border-top: 1px solid #ccc;
+  padding: 4px 2px;
+}
+
+#fs_marketing_optin {
+  display: none;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  line-height: 1.5em;
+}
+
+#fs_marketing_optin .fs-message {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+#fs_marketing_optin.error {
+  border: 1px solid #d3135a;
+  background: #fee;
+}
+
+#fs_marketing_optin.error .fs-message {
+  color: #d3135a;
+}
+
+#fs_marketing_optin .fs-input-container {
+  margin-top: 5px;
+}
+
+#fs_marketing_optin .fs-input-container label {
+  margin-top: 5px;
+  display: block;
+}
+
+#fs_marketing_optin .fs-input-container label input {
+  float: right;
+  margin: 1px 0 0 0;
+}
+
+#fs_marketing_optin .fs-input-container label:first-child {
+  display: block;
+  margin-bottom: 2px;
+}
+
+#fs_marketing_optin .fs-input-label {
+  display: block;
+  margin-right: 20px;
+}
+
+#fs_marketing_optin .fs-input-label .underlined {
+  text-decoration: underline;
+}
+
+.rtl #fs_marketing_optin .fs-input-container label input {
+  float: left;
+}
+
+.rtl #fs_marketing_optin .fs-input-label {
+  margin-right: 0;
+  margin-left: 20px;
+}
+
+.rtl #fs_connect {
+  border-radius: 3px;
+}
+
+.rtl #fs_connect .fs-actions {
+  padding: 10px 20px;
+  background: #c0c7ca;
+}
+
+.rtl #fs_connect .fs-actions .button .dashicons {
+  font-size: 37px;
+  margin-right: -8px;
+  margin-left: 12px;
+}
+
+.rtl #fs_connect .fs-actions .button.button-primary:after {
+  content: " »";
+}
+
+.rtl #fs_connect .fs-actions .button.button-primary.fs-loading:after {
+  content: "";
+}
+
+.rtl #fs_connect .fs-actions .button.button-secondary {
+  float: right;
+}
+
+.rtl #fs_connect .fs-header .fs-site-icon {
+  left: 20px;
+  right: auto;
+}
+
+.rtl #fs_connect .fs-header .fs-connect-logo {
+  left: auto;
+  right: 20px;
+}
+
+.rtl #fs_connect .fs-permissions > .fs-trigger .fs-arrow::after {
+  content: "←";
+}
+
+#fs_theme_connect_wrapper {
+  position: fixed;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 99990;
+  background: rgba(0, 0, 0, 0.75);
+  text-align: center;
+  overflow-y: auto;
+}
+
+#fs_theme_connect_wrapper:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  height: 100%;
+}
+
+#fs_theme_connect_wrapper > button.close {
+  color: #fff;
+  cursor: pointer;
+  height: 40px;
+  width: 40px;
+  position: absolute;
+  left: 0;
+  border: 0;
+  background-color: transparent;
+  top: 32px;
+}
+
+#fs_theme_connect_wrapper #fs_connect {
+  top: 0;
+  text-align: right;
+  display: inline-block;
+  vertical-align: middle;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+#fs_theme_connect_wrapper #fs_connect .fs-terms, #fs_theme_connect_wrapper #fs_connect .fs-terms a {
+  color: #c5c5c5;
+}
+
+.wp-pointer-content #fs_connect {
+  margin: 0;
+  box-shadow: none;
+}
+
+.fs-opt-in-pointer .wp-pointer-content {
+  padding: 0;
+}
+
+.fs-opt-in-pointer.wp-pointer-top .wp-pointer-arrow {
+  border-bottom-color: #dfdfdf;
+}
+
+.fs-opt-in-pointer.wp-pointer-top .wp-pointer-arrow-inner {
+  border-bottom-color: #fafafa;
+}
+
+.fs-opt-in-pointer.wp-pointer-bottom .wp-pointer-arrow {
+  border-top-color: #dfdfdf;
+}
+
+.fs-opt-in-pointer.wp-pointer-bottom .wp-pointer-arrow-inner {
+  border-top-color: #fafafa;
+}
+
+.fs-opt-in-pointer.wp-pointer-left .wp-pointer-arrow {
+  border-left-color: #dfdfdf;
+}
+
+.fs-opt-in-pointer.wp-pointer-left .wp-pointer-arrow-inner {
+  border-left-color: #fafafa;
+}
+
+.fs-opt-in-pointer.wp-pointer-right .wp-pointer-arrow {
+  border-right-color: #dfdfdf;
+}
+
+.fs-opt-in-pointer.wp-pointer-right .wp-pointer-arrow-inner {
+  border-right-color: #fafafa;
+}
+
+#license_issues_link {
+  display: block;
+  text-align: center;
+  font-size: 0.9em;
+  margin-top: 10px;
+}
+
+.fs-tooltip-trigger {
+  position: relative;
+}
+
+.fs-tooltip-trigger:not(a) {
+  cursor: help;
+}
+
+.fs-tooltip-trigger .dashicons {
+  float: none !important;
+}
+
+.fs-tooltip-trigger .fs-tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out;
+  position: absolute;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff !important;
+  font-family: "arial", serif;
+  font-size: 12px;
+  padding: 10px;
+  z-index: 999999;
+  bottom: 100%;
+  margin-bottom: 5px;
+  right: -17px;
+  left: 0;
+  border-radius: 5px;
+  box-shadow: -1px 1px 1px rgba(0, 0, 0, 0.2);
+  line-height: 1.3em;
+  font-weight: bold;
+  text-align: right;
+  text-transform: none !important;
+}
+
+.rtl .fs-tooltip-trigger .fs-tooltip {
+  text-align: left;
+  right: auto;
+  left: -17px;
+}
+
+.fs-tooltip-trigger .fs-tooltip::after {
+  content: " ";
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 5px 0 5px;
+  border-color: rgba(0, 0, 0, 0.8) transparent transparent transparent;
+  position: absolute;
+  top: 100%;
+  right: 21px;
+}
+
+.rtl .fs-tooltip-trigger .fs-tooltip::after {
+  left: 21px;
+  right: auto;
+}
+
+.fs-tooltip-trigger:hover .fs-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.fs-permissions .fs-permission.fs-disabled {
+  color: #aaa;
+}
+
+.fs-permissions .fs-permission.fs-disabled .fs-permission-description span {
+  color: #aaa;
+}
+
+.fs-permissions .fs-permission .fs-switch-feedback {
+  position: absolute;
+  left: 15px;
+  top: 52px;
+}
+
+.fs-permissions ul {
+  height: 0;
+  overflow: hidden;
+  margin: 0;
+}
+
+.fs-permissions ul li {
+  padding: 17px 15px;
+  margin: 0;
+  position: relative;
+}
+
+.fs-permissions ul li > i.dashicons {
+  float: right;
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+}
+
+.fs-permissions ul li .fs-switch {
+  float: left;
+}
+
+.fs-permissions ul li .fs-permission-description {
+  margin-right: 55px;
+}
+
+.fs-permissions ul li .fs-permission-description span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #23282d;
+}
+
+.fs-permissions ul li .fs-permission-description .fs-tooltip {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.fs-permissions ul li .fs-permission-description .fs-tooltip-trigger .dashicons {
+  margin: -1px 2px 0 2px;
+}
+
+.fs-permissions ul li .fs-permission-description p {
+  margin: 2px 0 0 0;
+}
+
+.fs-permissions.fs-open {
+  background: #fff;
+}
+
+.fs-permissions.fs-open ul {
+  overflow: initial;
+  height: auto;
+  margin: 20px 0 10px 0;
+}
+
+.fs-permissions .fs-switch-feedback .fs-ajax-spinner {
+  margin-left: 10px;
+}
+
+.fs-permissions .fs-switch-feedback.success {
+  color: #71ae00;
+}
+
+.rtl .fs-permissions .fs-switch-feedback {
+  left: auto;
+  right: 15px;
+}
+
+.rtl .fs-permissions .fs-switch-feedback .fs-ajax-spinner {
+  margin-right: 10px;
+  margin-left: 0;
+}
+
+.rtl .fs-permissions ul li .fs-permission-description {
+  margin-left: 55px;
+  margin-right: 0;
+}
+
+.rtl .fs-permissions ul li .fs-switch {
+  float: right;
+}
+
+.rtl .fs-permissions ul li i.dashicons {
+  float: left;
+}
+
+#fs_connect .fs-permissions ul {
+  height: auto;
+}
