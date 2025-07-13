@@ -9,7 +9,6 @@ const InitializeActivation = ({ info, nonce }) => {
   useEffect(() => {
     if (data) {
       window.location.href = data.admin_url + data?.config?.menu?.["first-path"] || window.location.origin + window.location.pathname;
-      // console.log(data.admin_url + data?.config?.menu?.["first-path"]);
     }
   }, [data, isLoading]);
 

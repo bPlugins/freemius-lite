@@ -1,5 +1,5 @@
 /* eslint-disable react/no-unknown-property */
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import "./style.scss";
 import useWPAjax from "../../utils/useWPAjax";
 
@@ -8,9 +8,9 @@ const OptInFromFreemius = ({ nonce, pluginId }) => {
   const { data } = useWPAjax("bsdk_fetch_info_" + pluginId, { nonce });
   const first_path = data?.menu?.["first-path"] + '-opt-in';
   const return_url = `${data?.admin_url}${first_path ? first_path : "plugins.php"}${first_path?.includes("?") ? "&" : "?"}fs_action=${data?.slug}_activate_new&_wpnonce=${data?.nonce}`;
+  const skip_url = `${data?.admin_url}${data?.menu?.["first-path"] ? data?.menu?.["first-path"] : ''}`;
 
 
-  console.log({ data })
 
   return (
     <div id="fs_connect" className="wrap">
@@ -34,7 +34,7 @@ const OptInFromFreemius = ({ nonce, pluginId }) => {
         <div className="fs-actions">
           <a
             id="skip_activation"
-            href={`${data?.admin_url}plugins.php?fs_action=${data?.slug}_skip_activation&is_skip_activation=1&_wpnonce=${data?.nonce}`}
+            href={skip_url}
             className="button button-secondary"
             tabindex="2"
           >

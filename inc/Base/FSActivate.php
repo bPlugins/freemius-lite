@@ -294,7 +294,6 @@ class FSActivate extends FS_Lite
         <?php
                 }
 
-                // enqueue assets
                 function enqueue_assets($hook)
                 {
                     wp_enqueue_script("bsdk-admin-notice", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/admin-notice.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
