@@ -98,7 +98,7 @@ class Freemius_Api {
     const canonizePath = this.canonizePath(path);
     this.lastUsedEndpoint = this.endpoint + canonizePath;
     this.lastUsedHeader = this.generateAuthorizationHeader(canonizePath.split("?")?.[0], method, JSON.stringify(params), "application/json");
-    console.log(this.lastUsedHeader);
+
 
     return {
       headers: this.lastUsedHeader,

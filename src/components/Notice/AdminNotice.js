@@ -14,10 +14,6 @@ const AdminNotice = ({ title, message, nonce, slug }) => {
     }, 2000);
   }, []);
 
-  React.useEffect(() => {
-    console.log(response);
-  }, [response]);
-
   return (
     <p ref={noticeRef} style={{ color: "green", fontSize: "15px" }}>
       {title ? <b>{title} </b> : ""}

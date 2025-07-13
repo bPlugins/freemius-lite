@@ -7,39 +7,10 @@ import useWPAjax from "../../utils/useWPAjax";
 const OptInForm = ({ prefix, nonce, ajax_url, basename, admin_url, info }) => {
   const [showPermission, setShowPermission] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const {
-    data,
-    isLoading: iIsLoading,
-    error,
-  } = useWPAjax("bsdk_fetch_info", {
-    nonce,
-  });
+  const { data, isLoading: iIsLoading, error, } = useWPAjax("bsdk_fetch_info", { nonce, });
 
   const information = JSON.parse(info);
-  useEffect(() => {
-    console.log(data, nonce);
-  }, [data]);
 
-  const handleAgree = async (e) => {
-    if (data?.platform === "freemius") {
-      return false;
-    }
-    e.preventDefault();
-    setIsLoading(true);
-
-    await postData("https://api.bplugins.com/wp-json/data/v1/accept-data", {
-      ...information,
-      status: "activate",
-      marketing_allowed: true,
-    });
-
-    await postData(`${ajax_url}?action=${prefix}-opt-in-update`, {
-      nonce,
-      actionType: "agree",
-    });
-    setIsLoading(false);
-    window.location.href = `${admin_url}/plugins.php`;
-  };
 
   const handleSkip = async (e) => {
     e.preventDefault();
@@ -80,34 +51,34 @@ const OptInForm = ({ prefix, nonce, ajax_url, basename, admin_url, info }) => {
         </div>
         <div className="actions">
           <form method="POST" action={data?.freemius_form_action}>
-            {data?.platform === "freemius" && (
-              <>
-                <input type="hidden" name="sdk_version" value="2.5.12" />
-                <input type="hidden" name="platform_version" value={data?.platform_version} />
-                <input type="hidden" name="programming_language_version" value={data?.programming_language_version} />
-                <input type="hidden" name="user_firstname" value="" />
-                <input type="hidden" name="user_lastname" value="" />
-                <input type="hidden" name="user_email" value={data?.user_email} />
-                {/* <input type="hidden" name="user_email" value={"shohelrana29@gmail.com"} /> */}
-                <input type="hidden" name="plugin_slug" value={data?.slug} />
-                <input type="hidden" name="plugin_id" value={data?.id} />
-                <input type="hidden" name="plugin_public_key" value={data?.public_key} />
-                <input type="hidden" name="plugin_version" value={data?.plugin_version} />
-                <input type="hidden" name="return_url" value={return_url} />
-                <input type="hidden" name="account_url" value={data?.admin_url + `admin.php?_wpnonce=${data?.nonce}`} />
-                <input type="hidden" name="is_premium" value="" />
-                <input type="hidden" name="is_active" value="1" />
-                <input type="hidden" name="is_uninstalled" value="" />
-                <input type="hidden" name="is_localhost" value="1" />
-                <input type="hidden" name="site_name" value={data?.site_name} />
-                <input type="hidden" name="language" value="en-US" />
-                <input type="hidden" name="site_uid" value={data?.uid} />
-                <input type="hidden" name="site_url" value={data?.site_url} />
-                <input type="hidden" name="is_extensions_tracking_allowed" value="1" />
-                <input type="hidden" name="is_diagnostic_tracking_allowed" value="1" />
-              </>
-            )}
-            <button className="button button-primary" onClick={handleAgree} disabled={isLoading}>
+
+            <>
+              <input type="hidden" name="sdk_version" value="2.5.12" />
+              <input type="hidden" name="platform_version" value={data?.platform_version} />
+              <input type="hidden" name="programming_language_version" value={data?.programming_language_version} />
+              <input type="hidden" name="user_firstname" value="" />
+              <input type="hidden" name="user_lastname" value="" />
+              <input type="hidden" name="user_email" value={data?.user_email} />
+              {/* <input type="hidden" name="user_email" value={"shohelrana29@gmail.com"} /> */}
+              <input type="hidden" name="plugin_slug" value={data?.slug} />
+              <input type="hidden" name="plugin_id" value={data?.id} />
+              <input type="hidden" name="plugin_public_key" value={data?.public_key} />
+              <input type="hidden" name="plugin_version" value={data?.plugin_version} />
+              <input type="hidden" name="return_url" value={return_url} />
+              <input type="hidden" name="account_url" value={data?.admin_url + `admin.php?_wpnonce=${data?.nonce}`} />
+              <input type="hidden" name="is_premium" value="" />
+              <input type="hidden" name="is_active" value="1" />
+              <input type="hidden" name="is_uninstalled" value="" />
+              <input type="hidden" name="is_localhost" value="1" />
+              <input type="hidden" name="site_name" value={data?.site_name} />
+              <input type="hidden" name="language" value="en-US" />
+              <input type="hidden" name="site_uid" value={data?.uid} />
+              <input type="hidden" name="site_url" value={data?.site_url} />
+              <input type="hidden" name="is_extensions_tracking_allowed" value="1" />
+              <input type="hidden" name="is_diagnostic_tracking_allowed" value="1" />
+            </>
+
+            <button className="button button-primary" disabled={isLoading}>
               Agree & continue
             </button>
           </form>

@@ -3,14 +3,18 @@
 if (!class_exists('Freemius_Lite')) {
     class Freemius_Lite
     {
-        protected $api_endpoint = 'https://api.bplugins.com/wp-json/freemius/v1/middleware/';
-        // protected $api_endpoint = 'http://localhost/freemius/wp-json/freemius/v1/middleware/';
-        public $api = null;
-        protected $_scope = null;
-        public $headers = [];
-        function __construct($scope = null, $id = null, $public_key = null, $secret_key = null)
+        private const SDK_VERSION = '2.5.12';
+        private const API_ENDPOINT = 'https://api.bplugins.com/wp-json/freemius/v1/middleware/';
+
+        private $api = null;
+        private $_scope = null;
+        private $headers = [];
+        private $base_endpoint;
+
+        public function __construct($scope = null, $id = null, $public_key = null, $secret_key = null)
         {
-            $this->api_endpoint .= time();
+            $this->base_endpoint = self::API_ENDPOINT;
+            $this->api_endpoint = $this->base_endpoint . time();
             if ($scope && $id && $public_key) {
                 $this->headers = $this->generate_authorization_header('', $scope, $id, $public_key, $secret_key);
             }
@@ -18,48 +22,53 @@ if (!class_exists('Freemius_Lite')) {
 
         public function get_site()
         {
-            $result = $this->FS_Api('?sdk_version=2.5.12&fields=site_id,plugin_id,user_id,title,url,version,language,platform_version,sdk_version,programming_language_version,plan_id,license_id,trial_plan_id,trial_ends,is_premium,is_disconnected,is_active,is_uninstalled,is_beta,public_key,secret_key,id,updated,created,_is_updated');
+            $result = $this->FS_Api(sprintf(
+                '?sdk_version=%s&fields=site_id,plugin_id,user_id,title,url,version,language,platform_version,sdk_version,programming_language_version,plan_id,license_id,trial_plan_id,trial_ends,is_premium,is_disconnected,is_active,is_uninstalled,is_beta,public_key,secret_key,id,updated,created,_is_updated',
+                self::SDK_VERSION
+            ));
 
-            if (!$result->success) {
-                return false;
-            }
-            return $result->data;
+            return $result->success ? $result->data : false;
         }
 
         public function plugin_deactivated($path, $uid)
         {
-            return $this->FS_Api($path, 'PUT', wp_json_encode([
-                'is_active' => false,
-                'uid' => $uid
-            ]));
+            return $this->update_plugin_status($path, $uid, false);
         }
 
         public function plugin_uninstall($path, $uid)
         {
-            return $this->FS_Api($path, 'PUT', wp_json_encode([
-                'is_active' => false,
-                'is_uninstalled' => true,
-                'uid' => $uid
-            ]));
+            return $this->update_plugin_status($path, $uid, false, true);
+        }
+
+        private function update_plugin_status($path, $uid, $is_active = false, $is_uninstalled = false)
+        {
+            $data = ['is_active' => $is_active, 'uid' => $uid];
+
+            if ($is_uninstalled) {
+                $data['is_uninstalled'] = true;
+            }
+
+            return $this->FS_Api($path, 'PUT', wp_json_encode($data));
         }
 
         public function plugin_activated($path, $uid, $version)
         {
-            $user = wp_get_current_user();
             global $wp_version;
-            return $this->FS_Api($path, 'PUT', wp_json_encode([
-                "sdk_version" => "2.5.12",
-                "platform_version" => $wp_version,
-                "programming_language_version" => phpversion(),
-                "url" => site_url(),
-                "language" => "en-US",
-                "title" => get_bloginfo('name'),
-                "version" => $version,
-                "is_premium" => false,
-                "is_active" => true,
-                "is_uninstalled" => false,
-                "uid" => $uid,
-            ]));
+            $data = [
+                'sdk_version' => self::SDK_VERSION,
+                'platform_version' => $wp_version,
+                'programming_language_version' => phpversion(),
+                'url' => site_url(),
+                'language' => 'en-US',
+                'title' => get_bloginfo('name'),
+                'version' => $version,
+                'is_premium' => false,
+                'is_active' => true,
+                'is_uninstalled' => false,
+                'uid' => $uid,
+            ];
+
+            return $this->FS_Api($path, 'PUT', wp_json_encode($data));
         }
 
         public function Api($method = 'GET', $params = [], $headers = [])
@@ -68,85 +77,113 @@ if (!class_exists('Freemius_Lite')) {
                 $response = wp_remote_request($this->api_endpoint, [
                     'method' => $method,
                     'headers' => $headers,
-                    'body' =>  $params
+                    'body' => $params,
+                    'timeout' => 30,
+                    'sslverify' => true
                 ]);
-                $body = json_decode(wp_remote_retrieve_body($response));
-                return $body;
-            } catch (\Throwable $th) {
-                throw new Exception('Something went wrong!');
+
+                if (is_wp_error($response)) {
+                    throw new Exception($response->get_error_message());
+                }
+
+                return json_decode(wp_remote_retrieve_body($response));
+            } catch (Exception $e) {
+                return (object)['success' => false, 'error' => $e->getMessage()];
             }
         }
 
-        public function FS_Api($path = '', $method = "GET", $params = [])
+        public function FS_Api($path = '', $method = 'GET', $params = [])
         {
             $this->headers['path'] = $path;
-            $result = $this->Api($method, $params, $this->headers);
-            return $result;
+            return $this->Api($method, $params, $this->headers);
         }
 
-        function permission_update($fs_accounts, $config, $params = null)
+        public function permission_update($fs_accounts, $config, $params = null)
         {
-            $site = isset($fs_accounts['sites'][$config->slug]) && $fs_accounts['sites'][$config->slug] ? (object) $fs_accounts['sites'][$config->slug] : null;
-            // return $fs_accounts;
-            if (!is_object($site) || gettype($site->public_key) === NULL || $params === null || $site === null) {
-                $fs_accounts['plugin_data'][$config->slug]['is_anonymous'] = [
-                    'is' => true,
-                    'timestamp' => time()
-                ];
-                update_option('fs_accounts', $fs_accounts);
-                return false;
+            if (!$this->validate_site_data($fs_accounts, $config, $params)) {
+                return $this->handle_anonymous_site($fs_accounts, $config);
             }
 
-            if (!$site->public_key || !$site->secret_key || !$site->install_id) {
-                return false;
-            }
-
-            $headers = $this->generate_authorization_header('/permissions.json?sdk_version=2.5.12&url=' . site_url(), 'install', $site->install_id, $site->public_key, $site->secret_key);
-
-            // return ['message' => $params];
+            $site = (object)$fs_accounts['sites'][$config->slug];
+            $headers = $this->generate_authorization_header(
+                sprintf('/permissions.json?sdk_version=%s&url=%s', self::SDK_VERSION, site_url()),
+                'install',
+                $site->install_id,
+                $site->public_key,
+                $site->secret_key
+            );
 
             $result = $this->_permission_update($params, $headers);
+            return $this->process_permission_result($result, $fs_accounts, $config);
+        }
 
-            if (isset($result->data->error) || (isset($result->data->code) && ($result->data->code === 'rest_invalid_json' || $result->data->code === 'unauthorized_access'))) {
+        private function validate_site_data($fs_accounts, $config, $params)
+        {
+            $site = isset($fs_accounts['sites'][$config->slug]) ? (object)$fs_accounts['sites'][$config->slug] : null;
+            return $site && is_object($site) && isset($site->public_key) && $params &&
+                $site->public_key && $site->secret_key && $site->install_id;
+        }
+
+        private function handle_anonymous_site($fs_accounts, $config)
+        {
+            $fs_accounts['plugin_data'][$config->slug]['is_anonymous'] = [
+                'is' => true,
+                'timestamp' => time()
+            ];
+            update_option('fs_lite_accounts', $fs_accounts);
+            return false;
+        }
+
+        private function process_permission_result($result, $fs_accounts, $config)
+        {
+            if ($this->has_error($result)) {
                 return [
                     'success' => false,
-                    'message' => isset($result->data->message) ? $result->data->message : 'error line 96'
+                    'message' => $result->data->message ?? 'Unknown error occurred'
                 ];
             }
 
             if (isset($result->data->permissions)) {
-                $fs_accounts['plugin_data'][$config->slug]['is_user_tracking_allowed'] = $result->data->permissions->user;
-                $fs_accounts['plugin_data'][$config->slug]['is_site_tracking_allowed'] = $result->data->permissions->site;
-                $fs_accounts['plugin_data'][$config->slug]['is_events_tracking_allowed'] = $result->data->permissions->site;
-                $fs_accounts['plugin_data'][$config->slug]['is_extensions_tracking_allowed'] = $result->data->permissions->extensions;
-                // $fs_accounts['just_testing'] = $result->data->permissions;
-                update_option('fs_accounts', $fs_accounts);
-                return [
-                    'success' => true,
-                    'data' => $fs_accounts
-                ];
+                return $this->update_permissions($result->data->permissions, $fs_accounts, $config);
             }
 
             return false;
         }
 
-        function _permission_update($params, $headers)
+        private function has_error($result)
         {
-            $result = $this->Api('PUT', wp_json_encode($params), $headers);
-            return $result;
+            return isset($result->data->error) ||
+                (isset($result->data->code) && in_array($result->data->code, ['rest_invalid_json', 'unauthorized_access']));
         }
 
-        private function generate_authorization_header($path, $scope, $id, $public_key,  $secret_key)
+        private function update_permissions($permissions, $fs_accounts, $config)
         {
-            $headers = array(
+            $fs_accounts['plugin_data'][$config->slug] = [
+                'is_user_tracking_allowed' => $permissions->user,
+                'is_site_tracking_allowed' => $permissions->site,
+                'is_events_tracking_allowed' => $permissions->site,
+                'is_extensions_tracking_allowed' => $permissions->extensions
+            ];
+
+            update_option('fs_lite_accounts', $fs_accounts);
+            return ['success' => true, 'data' => $fs_accounts];
+        }
+
+        private function _permission_update($params, $headers)
+        {
+            return $this->Api('PUT', wp_json_encode($params), $headers);
+        }
+
+        private function generate_authorization_header($path, $scope, $id, $public_key, $secret_key)
+        {
+            return [
                 'path' => $path,
                 'scope' => $scope,
                 'id' => $id,
                 'public' => $public_key,
                 'secret' => $secret_key,
                 'Content-Type' => 'application/json'
-            );
-            return $headers;
+            ];
         }
     }
 }

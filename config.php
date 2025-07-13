@@ -15,16 +15,3 @@ if (! defined('FS_LITE_VERSION')) {
 if (! defined('FS_LITE_DIR')) {
     define('FS_LITE_DIR', plugin_dir_path(__FILE__));
 }
-
-// if ( ! defined( 'FS_LITE_CONFIG' ) ) {
-//     define( 'FS_LITE_CONFIG', [
-//         'prefix' => '',
-//         'blockHandler' => false,
-//         'permalinks' => [],
-//         'features' => [
-//             'license' => false,
-//             'optIn' => false
-//         ],
-//         "isBlock" => true
-//     ] );
-// }

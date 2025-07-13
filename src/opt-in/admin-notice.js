@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   notices.forEach((dom) => {
     const dataset = { ...dom.dataset } || {};
     Object.keys(dom.dataset).map((key) => delete dom.dataset[key]);
-    console.log(dom);
+
     const notice = jsonParse(dataset.notice);
     if (notice.message) {
       dom.classList.add("notice");

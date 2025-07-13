@@ -109,12 +109,6 @@ const OptInModalFreemius = ({ prefix, pluginId, nonce, slug }) => {
     }
   }, [data, isLoading]);
 
-  useEffect(() => {
-    console.log({ data, error });
-    window.b_data = data;
-    window.b_error = error;
-  }, [data, error]);
-
   return (
     <div
       id={`fs_opt_out_${data?.id}`}

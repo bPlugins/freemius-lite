@@ -21,5 +21,4 @@
  */
 
 /* eslint-disable no-console */
-console.log( 'Hello World! (from freemius-freemius-lite block)' );
 /* eslint-enable no-console */

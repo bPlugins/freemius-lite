@@ -1,23 +1,17 @@
 import React from "react";
 import { createRoot } from 'react-dom/client';
 
-// eslint-disable-next-line react/no-deprecated
-// import { render } from "react-dom";
-// import OptInForm from "../components/OptInForm/OptInForm";
-// import OptInModal from "../components/OptInModal/OptInModal";
 import OptInModalFreemius from "../components/OptInModal/OptInModalFreemius";
 import OptInFromFreemius from "../components/OptInForm/OptInFromFreemius";
 import InitializeActivation from "../components/OptInModal/InitializeActivation";
-// const { createRoot, render } = ReactDOM;
 
-const bsdkOptInFormHandler = (prefix, slug = "") => {
+const bsdkOptInFormHandler = (prefix) => {
   const dom = document.getElementById(`${prefix}OptInForm`);
 
   if (dom) {
     const dataset = { ...dom.dataset } || {};
 
     const params = getQueryParams();
-    console.log({ params, dataset });
     if (params?.fs_action == `${dataset.slug}_activate_new` || params?.fs_action == `${dataset.slug}_skip_activation`) {
       createRoot(dom).render(<InitializeActivation info={params} {...dataset} />);
     } else {
@@ -42,7 +36,6 @@ const bsdkOptInFormHandler = (prefix, slug = "") => {
     } else {
       createRoot(modalDom).render(<OptInModalFreemius prefix={prefix} {...dataset} />);
     }
-    // console.log(params);
   }
 };
 

@@ -1,148 +1,131 @@
 <?php
 class FS_Lite
 {
+    protected const FS_VERSION = '2.5.12';
+    protected const ACCOUNTS_KEY = 'fs_lite_accounts';
+    protected const UNIQUE_ID_KEY = 'unique_id';
 
     protected $prefix = '';
     protected $config = null;
     protected $base_name = null;
     protected $plugin_name = '';
-    protected $product = "";
-    protected $key = null;
+    protected $product = '';
     protected $__FILE__ = null;
     protected $_upgraded = false;
     protected $version = false;
-    protected $dir = __DIR__;
+    protected $dir;
     protected $path = null;
-    protected $fs_version = '2.5.12';
-    protected $accounts_key = 'bs_accounts';
 
-    function __construct($config, $__FILE__)
+    public function __construct($config, $__FILE__)
     {
         $this->config = $config;
         $this->prefix = $this->config->slug;
         $this->__FILE__ = $__FILE__;
         $this->base_name = plugin_basename($this->__FILE__);
+        $this->dir = __DIR__;
+        $this->path = $this->config->slug . '/' . basename($this->__FILE__);
 
-        $this->path =  $this->config->slug . '/' . basename($this->__FILE__);
-
-        if (!class_exists('Freemius_Lite') && file_exists(__DIR__ . '/Freemius_Lite.php')) {
-            require_once(__DIR__ . '/Freemius_Lite.php');
-        }
-
-        if (! function_exists('get_plugin_data')) {
-            require_once(ABSPATH . 'wp-admin/includes/plugin.php');
-        }
-
+        $this->loadDependencies();
         add_action('init', [$this, 'init']);
     }
 
-    function init()
+    protected function loadDependencies(): void
+    {
+        if (!class_exists('Freemius_Lite') && file_exists($this->dir . '/Freemius_Lite.php')) {
+            require_once($this->dir . '/Freemius_Lite.php');
+        }
+
+        if (!function_exists('get_plugin_data')) {
+            require_once(ABSPATH . 'wp-admin/includes/plugin.php');
+        }
+    }
+
+    public function init(): void
     {
         $plugin_data = \get_plugin_data($this->__FILE__);
         $this->plugin_name = $plugin_data['Name'];
-
-        $this->version = isset($_SERVER['HTTP_HOST']) && sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) === 'localhost' ? time() :  $plugin_data['Version'];
+        $this->version = $this->isLocalhost() ? time() : $plugin_data['Version'];
     }
 
-    function get_anonymous_id($blog_id = null)
+    protected function isLocalhost(): bool
     {
-        $unique_id = get_option('unique_id', null, $blog_id);
+        return isset($_SERVER['HTTP_HOST']) &&
+            sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) === 'localhost';
+    }
 
+    public function get_anonymous_id(?int $blog_id = null): string
+    {
+        $unique_id = get_option(self::UNIQUE_ID_KEY, null, $blog_id);
 
-        if (empty($unique_id) || ! is_string($unique_id)) {
-            $key = $this->fs_strip_url_protocol(site_url());
-
-            $secure_auth = defined('SECURE_AUTH_KEY') ? SECURE_AUTH_KEY : '';
-
-            if (
-                empty($secure_auth) ||
-                false !== strpos($secure_auth, ' ') ||
-                'put your unique phrase here' === $secure_auth
-            ) {
-                $secure_auth = md5(microtime());
-            }
-
-            $unique_id = md5($key . $secure_auth);
-
-            update_option('unique_id', $unique_id);
+        if (empty($unique_id) || !is_string($unique_id)) {
+            $unique_id = $this->generateUniqueId();
+            update_option(self::UNIQUE_ID_KEY, $unique_id);
         }
 
         return $unique_id;
     }
 
-    function get_data($type = 'sites')
+    protected function generateUniqueId(): string
     {
-        $fs_accounts = $this->get_fs_accounts();
-        if (isset($fs_accounts[$type][$this->config->slug])) {
-            return $fs_accounts[$type][$this->config->slug];
-        }
-        return false;
+        $key = $this->fs_strip_url_protocol(site_url());
+        $secure_auth = $this->getSecureAuth();
+        return md5($key . $secure_auth);
     }
 
-    function update_store($key, $value)
+    protected function getSecureAuth(): string
+    {
+        $secure_auth = defined('SECURE_AUTH_KEY') ? SECURE_AUTH_KEY : '';
+
+        if (
+            empty($secure_auth) ||
+            false !== strpos($secure_auth, ' ') ||
+            'put your unique phrase here' === $secure_auth
+        ) {
+            return md5(microtime());
+        }
+
+        return $secure_auth;
+    }
+
+    public function get_data(string $type = 'sites')
+    {
+        $fs_accounts = $this->get_fs_accounts();
+        return $fs_accounts[$type][$this->config->slug] ?? false;
+    }
+
+    public function update_store(string $key, $value): void
     {
         $fs_accounts = $this->get_fs_accounts();
         $fs_accounts[$key][$this->config->slug] = $value;
-        update_option('fs_accounts', $fs_accounts);
+        update_option(self::ACCOUNTS_KEY, $fs_accounts);
     }
 
-    function fs_starts_with($haystack, $needle)
+    protected function fs_starts_with(string $haystack, string $needle): bool
     {
-        $length = strlen($needle);
-        return (substr($haystack, 0, $length) === $needle);
+        return strncmp($haystack, $needle, strlen($needle)) === 0;
     }
 
-    function fs_strip_url_protocol($url)
+    public function fs_strip_url_protocol(string $url): string
     {
-        if (! $this->fs_starts_with($url, 'http')) {
+        if (!$this->fs_starts_with($url, 'http')) {
             return $url;
         }
 
         $protocol_pos = strpos($url, '://');
-
-        if ($protocol_pos > 5) {
-            return $url;
-        }
-        return substr($url, $protocol_pos + 3);
+        return $protocol_pos > 5 ? $url : substr($url, $protocol_pos + 3);
     }
 
-    function get_fs_accounts($user_id = null,  $user_data = [], $site = null)
+    public function get_fs_accounts(?int $user_id = null, array $user_data = [], $site = null): array
     {
-        $fs_accounts = get_option('fs_accounts', []);
-        if (!is_array($fs_accounts)) {
-            $fs_accounts = [];
-        }
-        if (!array_key_exists('id_slug_type_path_map', $fs_accounts)) {
-            $fs_accounts['id_slug_type_path_map'] = [];
-        }
-        if (!array_key_exists('plugin_data', $fs_accounts)) {
-            $fs_accounts['plugin_data'] = [];
-        }
-        if (!array_key_exists('file_slug_map', $fs_accounts)) {
-            $fs_accounts['file_slug_map'] = [];
-        }
-        if (!array_key_exists('users', $fs_accounts)) {
-            $fs_accounts['users'] = [];
-        }
-        if (!array_key_exists('sites', $fs_accounts)) {
-            $fs_accounts['sites'] = [];
-        }
+        $fs_accounts = $this->getInitializedAccounts();
 
         if (!$this->path) {
             return $fs_accounts;
         }
 
-        $fs_accounts['id_slug_type_path_map'][$this->config->id] = [
-            'slug' => $this->config->slug,
-            'type' => 'plugin',
-            'path' => $this->path
-        ];
-
         if (!isset($fs_accounts['plugin_data'][$this->config->slug]) || $user_id) {
             $fs_accounts['plugin_data'][$this->config->slug] = $this->get_plugin_data($user_id);
         }
-
-        $fs_accounts['file_slug_map'][$this->path] = $this->config->slug;
 
         if ($user_id) {
             $fs_accounts['users'][$user_id] = $user_data;
@@ -154,34 +137,27 @@ class FS_Lite
         return $fs_accounts;
     }
 
-    function get_plugin_data($user_id = null)
+    protected function getInitializedAccounts(): array
     {
-        $data =  [
-            'plugin_main_file' => (object) [
-                'path' => $this->path
-            ],
-            "is_network_activated" => false,
-            "install_timestamp" => time(),
-            "sdk_last_version" => $this->fs_version,
-            'sdk_version' => $this->fs_version,
-            "sdk_upgrade_mode" => "1",
-            "sdk_downgrade_mode" => false,
-            "plugin_last_version" => $this->version,
-            "plugin_version" => $this->version,
-            "plugin_upgrade_mode" => true,
-            "plugin_downgrade_mode" => false,
-            "was_plugin_loaded" => true,
-            "is_plugin_new_install" => false,
-            "connectivity_test" => [
-                "is_connected" => false,
-                "host" => isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost',
-                "server_ip" => '',
-                "is_active" => true,
-                "timestamp" => time(),
-                "version" => $this->version,
-            ],
-            "prev_is_premium" => false,
-            "sticky_optin_added" => true
+        $fs_accounts = get_option(self::ACCOUNTS_KEY, []);
+        if (!is_array($fs_accounts)) {
+            $fs_accounts = [];
+        }
+
+        $required_keys = ['plugin_data', 'users', 'sites'];
+        foreach ($required_keys as $key) {
+            if (!array_key_exists($key, $fs_accounts)) {
+                $fs_accounts[$key] = [];
+            }
+        }
+
+        return $fs_accounts;
+    }
+
+    public function get_plugin_data(?int $user_id = null): array
+    {
+        $data = [
+            'plugin_main_file' => (object)['path' => $this->path],
         ];
 
         if ($user_id) {
@@ -192,8 +168,8 @@ class FS_Lite
                 'is_site_tracking_allowed' => true,
                 'is_events_tracking_allowed' => true,
             ], $data);
-        } else {
-            return $data;
         }
+
+        return $data;
     }
 }

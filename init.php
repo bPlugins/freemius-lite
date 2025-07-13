@@ -1,17 +1,7 @@
 <?php
-
-/**
- * @package     bPlugins
- * @copyright   Copyright (c) 2015, bPlugins.
- * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License Version 3
- * @since       1.0.0
- */
-
 $this_sdk_version = '2.1.1';
 
 if (!class_exists('BPluginsFSLite')) {
-
-    // require all elements
     require_once(dirname(__FILE__) . '/require.php');
 
     class BPluginsFSLite
@@ -26,24 +16,8 @@ if (!class_exists('BPluginsFSLite')) {
         function __construct($config = [])
         {
             $this->__FILE__ = $config['__FILE__'];
-            // $config_file = plugin_dir_path($this->__FILE__) . 'bsdk_config.json';
-
-            // if (file_exists($config_file)) {
-            //     $this->config =  (object) wp_parse_args(json_decode(file_get_contents($config_file)), FS_LITE_CONFIG);
-            // } else {
-            //     $config_file = plugin_dir_path($this->__FILE__) . basename(__DIR__) . '/config.json';
-            //     if (file_exists($config_file)) {
-            //         $this->config =  (object) wp_parse_args(json_decode(file_get_contents($config_file)), FS_LITE_CONFIG);
-            //     } else {
-            //         $this->config =  (object) wp_parse_args($config, FS_LITE_CONFIG);
-            //     }
-            // }
-
             $this->config = (object) $config;
-
             $this->prefix = $this->config->prefix ?? $this->config->slug;
-
-            // echo $this->prefix;
 
             if (\is_admin()) {
                 new FSActivate($this->config, $this->__FILE__);
@@ -112,7 +86,6 @@ if (!function_exists('fs_lite_dynamic_init')) {
                 return fs_dynamic_init($module);
             }
 
-            $module['platform'] = 'freemius';
             $fs = new BPluginsFSLite($module);
             return $fs;
         } catch (\Throwable $th) {

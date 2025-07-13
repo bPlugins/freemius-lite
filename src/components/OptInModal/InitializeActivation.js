@@ -7,13 +7,10 @@ const InitializeActivation = ({ info, nonce }) => {
   //   const { data: user_data, refetch: fetchUserData } = useWPAjax("fs_api_request", {}, true);
 
   useEffect(() => {
-    // console.log(info);
-    // window.initData = data;
     if (data) {
       window.location.href = data.admin_url + data?.config?.menu?.["first-path"] || window.location.origin + window.location.pathname;
       // console.log(data.admin_url + data?.config?.menu?.["first-path"]);
     }
-    console.log({ data, isLoading });
   }, [data, isLoading]);
 
   useEffect(() => {
@@ -30,11 +27,10 @@ const InitializeActivation = ({ info, nonce }) => {
           sticky: true,
         },
       };
-      // console.log({ data });
 
     } else {
       // window.history.pushState("object or string", "Title", data.admin_url + data?.config?.menu?.["first-path"]);
-      console.log({ is_skip_activation });
+
     }
     refetch(data);
   }, []);
