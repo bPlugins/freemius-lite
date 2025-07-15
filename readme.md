@@ -4,7 +4,7 @@
 
 ### To Integrate only Opted form (Only for Freemius plugins)
 
-1. Download the sdk.zip from https://github.com/bPlugins-LLC/freemius-lite/raw/minimal-php/zip/freemius-lite.zip
+1. Download the sdk.zip from https://github.com/bPlugins/freemius-lite/raw/refs/heads/minimal-php/zip/freemius-lite.zip
 2. unzip and put it on your plugin root folder
 
 ## **Step 2 - config.json**
