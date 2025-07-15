@@ -46,6 +46,7 @@ class FSActivate extends FS_Lite
         register_deactivation_hook($this->__FILE__, [&$this, '_deactivate_plugin_hook']);
     }
 
+
     function fs_admin_notice()
     {
         $fs_accounts = $this->get_fs_accounts();
@@ -89,7 +90,7 @@ class FSActivate extends FS_Lite
                 if (isset($info['user_id']) && $info['user_id']) {
                     $user_api = new Freemius_Lite('user', $info['user_id'], $info['user_public_key'], $info['user_secret_key']);
                     $site = (object) map_deep(wp_unslash(isset($_POST['site']) ? $_POST['site'] : []), 'sanitize_text_field');
-                    $user_data = $user_api->FS_Api('');
+                    $user_data = (array)$user_api->FS_Api('');
                     $fs_accounts = $this->get_fs_accounts($info['user_id'], $user_data, $site);
                     if (isset($fs_accounts['admin_notices'][$this->config->slug]['activation_pending'])) {
                         unset($fs_accounts['admin_notices'][$this->config->slug]['activation_pending']);
@@ -330,7 +331,7 @@ class FSActivate extends FS_Lite
                 function get_is_all_tracking_allowed()
                 {
                     $fs_accounts = $this->get_fs_accounts();
-                    $plugin_data = $fs_accounts['plugin_data'][$this->config->slug] ?? null;
+                    $plugin_data = (object) $fs_accounts['plugin_data'][$this->config->slug] ?? null;
 
                     if (
                         !$plugin_data ||

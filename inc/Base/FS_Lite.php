@@ -160,15 +160,15 @@ class FS_Lite
             'plugin_main_file' => (object)['path' => $this->path],
         ];
 
-        if ($user_id) {
-            return wp_parse_args([
-                'is_diagnostic_tracking_allowed' => true,
-                'is_extensions_tracking_allowed' => true,
-                'is_user_tracking_allowed' => true,
-                'is_site_tracking_allowed' => true,
-                'is_events_tracking_allowed' => true,
-            ], $data);
-        }
+        // if ($user_id) {
+        return wp_parse_args([
+            'is_diagnostic_tracking_allowed' => $user_id !== null,
+            'is_extensions_tracking_allowed' => $user_id !== null,
+            'is_user_tracking_allowed' => $user_id !== null,
+            'is_site_tracking_allowed' => $user_id !== null,
+            'is_events_tracking_allowed' => $user_id !== null,
+        ], $data);
+        // }
 
         return $data;
     }

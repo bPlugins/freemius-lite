@@ -72,6 +72,10 @@ if (!function_exists('fs_lite_dynamic_init')) {
     function fs_lite_dynamic_init($module)
     {
         try {
+            if (function_exists('fs_dynamic_init')) {
+                return fs_dynamic_init($module);
+            }
+
             $caller = debug_backtrace();
 
             if (isset($caller[0]['file'])) {
@@ -82,9 +86,7 @@ if (!function_exists('fs_lite_dynamic_init')) {
                 throw new Error("No __FILE__");
             }
 
-            if (function_exists('fs_dynamic_init')) {
-                return fs_dynamic_init($module);
-            }
+
 
             $fs = new BPluginsFSLite($module);
             return $fs;

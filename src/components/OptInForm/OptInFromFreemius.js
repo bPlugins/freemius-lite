@@ -6,11 +6,8 @@ import useWPAjax from "../../utils/useWPAjax";
 const OptInFromFreemius = ({ nonce, pluginId }) => {
   const [showDetails, setShowDetails] = useState(false);
   const { data } = useWPAjax("bsdk_fetch_info_" + pluginId, { nonce });
-  const first_path = data?.menu?.["first-path"] + '-opt-in';
-  const return_url = `${data?.admin_url}${first_path ? first_path : "plugins.php"}${first_path?.includes("?") ? "&" : "?"}fs_action=${data?.slug}_activate_new&_wpnonce=${data?.nonce}`;
-  const skip_url = `${data?.admin_url}${data?.menu?.["first-path"] ? data?.menu?.["first-path"] : ''}`;
-
-
+  const return_url = `${data?.admin_url}admin.php?page=${data?.slug}-opt-in&fs_action=${data?.slug}_activate_new&_wpnonce=${data?.nonce}`;
+  const skip_url = `${data?.admin_url}${data?.menu?.["first-path"] ? data?.menu?.["first-path"] : 'plugins.php'}`;
 
   return (
     <div id="fs_connect" className="wrap">

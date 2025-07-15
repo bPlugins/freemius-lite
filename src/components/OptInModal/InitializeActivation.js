@@ -4,11 +4,12 @@ import useWPAjax from "../../utils/useWPAjax";
 const InitializeActivation = ({ info, nonce }) => {
   const { install_secret_key, install_public_key, install_id, pending_activation = false, fs_action, is_skip_activation } = info;
   const { data, isLoading, refetch } = useWPAjax("fs_init", { nonce, info, site: { install_id, id: install_id, plan_id: null, public_key: install_public_key, secret_key: install_secret_key } }, true);
-  //   const { data: user_data, refetch: fetchUserData } = useWPAjax("fs_api_request", {}, true);
+
 
   useEffect(() => {
     if (data) {
-      window.location.href = data.admin_url + data?.config?.menu?.["first-path"] || window.location.origin + window.location.pathname;
+      const next_url = data?.config?.menu?.["first-path"] ? data.admin_url + data?.config?.menu?.["first-path"] : data.admin_url + 'plugins.php';
+      window.location.href = next_url;
     }
   }, [data, isLoading]);
 
