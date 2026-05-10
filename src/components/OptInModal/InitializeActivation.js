@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import useWPAjax from "../../utils/useWPAjax";
 
-const InitializeActivation = ({ info, nonce }) => {
+const InitializeActivation = ({ info, nonce, pluginId }) => {
   const { install_secret_key, install_public_key, install_id, pending_activation = false, fs_action, is_skip_activation } = info;
-  const { data, isLoading, refetch } = useWPAjax("fs_init", { nonce, info, site: { install_id, id: install_id, plan_id: null, public_key: install_public_key, secret_key: install_secret_key } }, true);
+  const { data, isLoading, refetch } = useWPAjax("fs_lite_init_" + pluginId, { nonce, info, site: { install_id, id: install_id, plan_id: null, public_key: install_public_key, secret_key: install_secret_key } }, true);
 
 
   useEffect(() => {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Plugin Name:       Example Dynamic
+ * Plugin Name:       Freemius Lite
  * Description:       Example block scaffolded with Create Block tool.
  * Version:           0.1.1
  * Requires at least: 6.7
@@ -14,7 +14,7 @@
  * @package Freemius
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
 	exit; // Exit if accessed directly.
 }
 /**

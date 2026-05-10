@@ -13,7 +13,7 @@ const bsdkOptInFormHandler = (prefix) => {
 
     const params = getQueryParams();
     if (params?.fs_action == `${dataset.slug}_activate_new` || params?.fs_action == `${dataset.slug}_skip_activation`) {
-      createRoot(dom).render(<InitializeActivation info={params} {...dataset} />);
+      createRoot(dom).render(<InitializeActivation info={params} pluginId={dataset.pluginId} {...dataset} />);
     } else {
       Object.keys(dom.dataset).map((key) => delete dom.dataset[key]);
       createRoot(dom).render(<OptInFromFreemius prefix={prefix} {...dataset} />);
@@ -32,7 +32,7 @@ const bsdkOptInFormHandler = (prefix) => {
 
 
     if (params?.fs_action == `${dataset.slug}_activate_new` || params?.fs_action == `${dataset.slug}_skip_activation`) {
-      createRoot(modalDom).render(<InitializeActivation info={params} {...dataset} />);
+      createRoot(modalDom).render(<InitializeActivation info={params} pluginId={dataset.pluginId} {...dataset} />);
     } else {
       createRoot(modalDom).render(<OptInModalFreemius prefix={prefix} {...dataset} />);
     }
@@ -42,20 +42,16 @@ const bsdkOptInFormHandler = (prefix) => {
 window.bsdkOptInFormHandler = bsdkOptInFormHandler;
 
 export function getQueryParams(url = window.location.href) {
-  const queryParams = {};
-  const queryString = url.split("?")[1];
-
-  if (queryString) {
-    const paramPairs = queryString.split("&");
-
-    paramPairs.forEach((pair) => {
-      const [key, value] = pair.split("=");
-      const decodedKey = decodeURIComponent(key);
-      const decodedValue = decodeURIComponent(value);
-
-      queryParams[decodedKey] = decodedKey.includes("is") || decodedKey === "pending_activation" ? (decodedValue == "1" ? true : false) : decodedValue;
-    });
+  try {
+    const params = new URL(url).searchParams;
+    const result = {};
+    for (const [key, value] of params) {
+      result[key] = key.includes("is") || key === "pending_activation"
+        ? value === "1"
+        : value;
+    }
+    return result;
+  } catch (e) {
+    return {};
   }
-
-  return queryParams;
 }

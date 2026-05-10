@@ -6,13 +6,12 @@ const useWPAjax = (action, params = {}, set = false) => {
     const [error, setError] = useState(null);
     const [data, setData] = useState(null);
 
-    if (!wp.ajax) {
-        // eslint-disable-next-line no-console
-        console.error("Please use wp-util as a dependency");
-        return;
-    }
-
     const sendRequest = (payload = {}) => {
+        if (!wp.ajax) {
+            // eslint-disable-next-line no-console
+            console.error("Please use wp-util as a dependency");
+            return;
+        }
         setIsLoading(true);
         setIsError(false);
         setError(null);

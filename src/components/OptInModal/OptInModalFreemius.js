@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 // import Freemius_Api from "../../lib/Freemius_Api";
 import "./style.scss";
 import useWPAjax from "../../utils/useWPAjax";
-import SimpleLoader from "../v1/SimpleLoader";
+import SimpleLoader from "../SimpleLoader";
 
 const OptInModalFreemius = ({ prefix, pluginId, nonce, slug }) => {
   const [showModal, setShowModal] = useState(false);

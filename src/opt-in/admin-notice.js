@@ -1,5 +1,5 @@
 // eslint-disable-next-line react/no-deprecated
-import { render } from "react-dom";
+import { createRoot } from "react-dom/client";
 
 import AdminNotice from "../components/Notice/AdminNotice";
 import jsonParse from "../utils/jsonParse";
@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dom.classList.add("is-dismissible");
       dom.setAttribute("id", "message");
     }
-    render(<AdminNotice {...notice} nonce={dataset.nonce} slug={dataset.slug} />, dom);
+    const root = createRoot(dom);
+    root.render(<AdminNotice {...notice} nonce={dataset.nonce} slug={dataset.slug} />);
   });
 });
