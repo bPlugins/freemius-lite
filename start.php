@@ -1,5 +1,5 @@
 <?php
-$this_sdk_version = '2.1.3';
+$this_sdk_version = '2.1.0';
 
 if (!class_exists('BPluginsFSLite')) {
     require_once(dirname(__FILE__) . '/require.php');
@@ -9,7 +9,7 @@ if (!class_exists('BPluginsFSLite')) {
 
         protected $file = null;
         public $prefix = '';
-        protected $config =  null;
+        protected $config = null;
         protected $__FILE__ = __FILE__;
         private $lc = null;
 
@@ -78,20 +78,20 @@ if (!function_exists('fs_lite_dynamic_init')) {
 
             $caller = debug_backtrace();
 
-            if (isset($caller[0]['file'])) {
-                $module['__FILE__'] = $caller[0]['file'];
+            if (!isset($module['__FILE__']) && empty($module['__FILE__'])) {
+                if (isset($caller[0]['file'])) {
+                    $module['__FILE__'] = $caller[0]['file'];
+                }
+
+                if (!isset($module['__FILE__'])) {
+                    throw new Error("No __FILE__");
+                }
             }
-
-            if (!isset($module['__FILE__'])) {
-                throw new Error("No __FILE__");
-            }
-
-
 
             $fs = new BPluginsFSLite($module);
             return $fs;
         } catch (\Throwable $th) {
-            throw $th->getMessage();
+            throw $th;
         }
     }
 }

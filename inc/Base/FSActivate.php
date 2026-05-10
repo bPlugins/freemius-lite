@@ -90,7 +90,7 @@ class FSActivate extends FS_Lite
                 if (isset($info['user_id']) && $info['user_id']) {
                     $user_api = new Freemius_Lite('user', $info['user_id'], $info['user_public_key'], $info['user_secret_key']);
                     $site = (object) map_deep(wp_unslash(isset($_POST['site']) ? $_POST['site'] : []), 'sanitize_text_field');
-                    $user_data = (array)$user_api->FS_Api('');
+                    $user_data = (array) $user_api->FS_Api('');
                     $fs_accounts = $this->get_fs_accounts($info['user_id'], $user_data, $site);
                     if (isset($fs_accounts['admin_notices'][$this->config->slug]['activation_pending'])) {
                         unset($fs_accounts['admin_notices'][$this->config->slug]['activation_pending']);
@@ -112,12 +112,12 @@ class FSActivate extends FS_Lite
 
     function get_request($key = null)
     {
-        return isset($_GET[$key]) ? sanitize_text_field(wp_unslash($_GET[$key])) :  false;
+        return isset($_GET[$key]) ? sanitize_text_field(wp_unslash($_GET[$key])) : false;
     }
 
     function post_request($key = null)
     {
-        return isset($_POST[$key]) ? sanitize_text_field(wp_unslash($_POST[$key])) :  false;
+        return isset($_POST[$key]) ? sanitize_text_field(wp_unslash($_POST[$key])) : false;
     }
 
     function _deactivate_plugin_hook()
@@ -155,7 +155,7 @@ class FSActivate extends FS_Lite
         $site->is_active = $is_active;
         $this->update_store('sites', $site);
 
-        if (!isset($plugin_data->is_site_tracking_allowed) ||  !$plugin_data->is_site_tracking_allowed) {
+        if (!isset($plugin_data->is_site_tracking_allowed) || !$plugin_data->is_site_tracking_allowed) {
             return false;
         }
 
@@ -177,7 +177,7 @@ class FSActivate extends FS_Lite
         if ($thread === "permission_update") {
             $api = new Freemius_Lite();
             $permissions = sanitize_text_field(isset($_POST['permissions']) ? wp_unslash($_POST['permissions']) : '');
-            $is_enabled =  sanitize_text_field(isset($_POST['is_enabled']) ? wp_unslash($_POST['is_enabled']) : '') === 'true';
+            $is_enabled = sanitize_text_field(isset($_POST['is_enabled']) ? wp_unslash($_POST['is_enabled']) : '') === 'true';
             $fs_accounts = $this->get_fs_accounts();
             $result = $api->permission_update($fs_accounts, $this->config, compact('permissions', 'is_enabled'));
             if (!$result['success']) {
@@ -219,7 +219,7 @@ class FSActivate extends FS_Lite
             'uid' => $this->get_anonymous_id(),
             'platform_version' => $wp_version,
             'programming_language_version' => phpversion(),
-            'user_email' =>  $user->user_email,
+            'user_email' => $user->user_email,
             'plugin_version' => $this->version,
             'site_name' => get_bloginfo('name'),
             'admin_url' => admin_url(),
@@ -236,9 +236,9 @@ class FSActivate extends FS_Lite
 
     function initialize_opt_in()
     {
-?>
+        ?>
         <script>
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 if (typeof bsdkOptInFormHandler === 'function') {
                     bsdkOptInFormHandler('<?php echo esc_html($this->prefix) ?>');
                 }
@@ -253,97 +253,94 @@ class FSActivate extends FS_Lite
         $redirect = get_option("$this->prefix-redirect", false);
         $request_uri = isset($_SERVER['REQUEST_URI']) ? sanitize_url(wp_unslash($_SERVER['REQUEST_URI'])) : '';
         if (!$redirect && !strpos($request_uri, 'post.php') && !strpos($request_uri, 'post-new.php')) {
-            update_option("$this->prefix-redirect", true); ?><script>
+            update_option("$this->prefix-redirect", true); ?>
+            <script>
                 window.location.href = '<?php echo esc_attr("admin.php?page=" . dirname($this->base_name)) ?>-opt-in';
             </script><?php
-                    }
-                }
+        }
+    }
 
-                function opt_in_button($links)
-                {
-                    $classes = "optInBtn ";
-                    $this->marketing_allowed = $this->get_is_all_tracking_allowed();
-                    if ($this->marketing_allowed !== null) {
-                        $classes .= $this->config->slug;
-                    }
+    function opt_in_button($links)
+    {
+        $classes = "optInBtn ";
+        $this->marketing_allowed = $this->get_is_all_tracking_allowed();
+        if ($this->marketing_allowed !== null) {
+            $classes .= $this->config->slug;
+        }
 
-                    $opt_in_link =  admin_url("admin.php?page=" . dirname($this->base_name) . '-opt-in');
+        $opt_in_link = admin_url("admin.php?page=" . dirname($this->base_name) . '-opt-in');
 
-                    $settings_link = '<a href="' . $opt_in_link . '" class="' . $classes . '" id="' . esc_attr($this->prefix) . 'OptInBtn" data-status="' . esc_attr($this->marketing_allowed ? 'agree' : 'not-allowed') . '">' . esc_html($this->marketing_allowed ? 'Opt Out' : 'Opt In') . '</a>';
+        $settings_link = '<a href="' . $opt_in_link . '" class="' . $classes . '" id="' . esc_attr($this->prefix) . 'OptInBtn" data-status="' . esc_attr($this->marketing_allowed ? 'agree' : 'not-allowed') . '">' . esc_html($this->marketing_allowed ? 'Opt Out' : 'Opt In') . '</a>';
 
-                    array_unshift($links, $settings_link);
-                    return $links;
-                }
+        array_unshift($links, $settings_link);
+        return $links;
+    }
 
-                function add_opt_in_menu()
-                {
-                    add_submenu_page('Welcome', $this->plugin_name, $this->plugin_name, 'manage_options', dirname($this->base_name) . '-opt-in', [$this, 'opt_in_form']);
-                }
+    function add_opt_in_menu()
+    {
+        add_submenu_page('Welcome', $this->plugin_name, $this->plugin_name, 'manage_options', dirname($this->base_name) . '-opt-in', [$this, 'opt_in_form']);
+    }
 
-                function opt_in_form()
-                {
-                    update_option("$this->prefix-redirect", true);
-                    $this->initialize_fs_accounts();
-                        ?>
+    function opt_in_form()
+    {
+        update_option("$this->prefix-redirect", true);
+        $this->initialize_fs_accounts();
+        ?>
 
-        <div
-            data-nonce="<?php echo esc_attr(wp_create_nonce('fs_lite_nonce')) ?>"
-            data-plugin-id="<?php echo esc_attr($this->config->id) ?>"
-            data-slug="<?php echo esc_attr($this->config->slug) ?>"
+        <div data-nonce="<?php echo esc_attr(wp_create_nonce('fs_lite_nonce')) ?>"
+            data-plugin-id="<?php echo esc_attr($this->config->id) ?>" data-slug="<?php echo esc_attr($this->config->slug) ?>"
             id="<?php echo esc_attr($this->prefix); ?>OptInForm">
         </div>
         <?php
-                }
+    }
 
-                function enqueue_assets($hook)
-                {
-                    wp_enqueue_script("bsdk-admin-notice", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/admin-notice.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
+    function enqueue_assets($hook)
+    {
+        wp_enqueue_script("bsdk-admin-notice", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/admin-notice.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
 
 
-                    if ($hook === 'plugins.php' || $hook === "admin_page_" . dirname($this->base_name) . '-opt-in') {
-                        wp_enqueue_script("bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
-                        wp_enqueue_style("bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.css', [], $this->version);
-                        wp_enqueue_style("bsdk-opt-in-style", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/style-opt-in-form.css', [], $this->version);
-                    }
-                }
+        if ($hook === 'plugins.php' || $hook === "admin_page_" . dirname($this->base_name) . '-opt-in') {
+            wp_enqueue_script("bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
+            wp_enqueue_style("bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.css', [], $this->version);
+            wp_enqueue_style("bsdk-opt-in-style", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/style-opt-in-form.css', [], $this->version);
+        }
+    }
 
-                function initialize_fs_accounts()
-                {
-                    $fs_accounts = $this->get_fs_accounts();
-                    update_option('fs_lite_accounts', $fs_accounts);
-                }
+    function initialize_fs_accounts()
+    {
+        $fs_accounts = $this->get_fs_accounts();
+        update_option('fs_lite_accounts', $fs_accounts);
+    }
 
-                function opt_in_modal()
-                {
-                    $screen = \get_current_screen();
-                    if ($screen->base === 'plugins') {
-        ?>
-            <div
-                id="<?php echo esc_attr($this->prefix) ?>OptInModal"
-                data-slug="<?php echo esc_attr($this->config->slug) ?>"
+    function opt_in_modal()
+    {
+        $screen = \get_current_screen();
+        if ($screen->base === 'plugins') {
+            ?>
+            <div id="<?php echo esc_attr($this->prefix) ?>OptInModal" data-slug="<?php echo esc_attr($this->config->slug) ?>"
                 data-nonce="<?php echo esc_attr(wp_create_nonce('fs_lite_nonce')) ?>"
                 data-plugin-id="<?php echo esc_attr($this->config->id) ?>">
             </div>
-<?php
-                    }
-                }
+            <?php
+        }
+    }
 
-                function get_is_all_tracking_allowed()
-                {
-                    $fs_accounts = $this->get_fs_accounts();
-                    $plugin_data = (object) $fs_accounts['plugin_data'][$this->config->slug] ?? null;
+    function get_is_all_tracking_allowed()
+    {
+        $fs_accounts = $this->get_fs_accounts();
+        $plugin_data = (object) $fs_accounts['plugin_data'][$this->config->slug] ?? null;
 
-                    if (
-                        !$plugin_data ||
-                        ($plugin_data->is_anonymous['is'] ?? false) ||
-                        isset($fs_accounts['admin_notices'][$this->config->slug]['activation_pending'])
-                    ) {
-                        return null;
-                    }
+        if (
+            !$plugin_data ||
+            ($plugin_data->is_anonymous['is'] ?? false) ||
+            isset($fs_accounts['admin_notices'][$this->config->slug]['activation_pending'])
+        ) {
+            return null;
+        }
 
-                    return $plugin_data->is_user_tracking_allowed &&
-                        $plugin_data->is_site_tracking_allowed &&
-                        $plugin_data->is_events_tracking_allowed &&
-                        $plugin_data->is_extensions_tracking_allowed;
-                }
-            }
+        return $plugin_data->is_user_tracking_allowed &&
+            $plugin_data->is_site_tracking_allowed &&
+            $plugin_data->is_events_tracking_allowed &&
+            $plugin_data->is_extensions_tracking_allowed;
+    }
+}
